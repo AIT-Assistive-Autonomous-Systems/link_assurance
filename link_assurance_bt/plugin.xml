@@ -1,0 +1,32 @@
+<!-- plugin.xml — metadata for link_assurance_bt BT nodes.
+     Nav2 BT plugins are loaded via plugin_lib_names / BT::SharedLibrary,
+     not via pluginlib.  This file is provided for documentation and
+     tooling discoverability only. -->
+<library path="link_assurance_bt_plugins">
+  <class type="link_assurance_bt::IsLinkConnectedCondition"
+         base_class_type="BT::ConditionNode">
+    <description>
+      Returns SUCCESS when the external link is CONNECTED.
+    </description>
+  </class>
+  <class type="link_assurance_bt::IsLinkDegradedCondition"
+         base_class_type="BT::ConditionNode">
+    <description>
+      Returns SUCCESS when the external link is exactly DEGRADED.
+      LOST and stale data return FAILURE (fall through to SAFE_HOLD branch).
+    </description>
+  </class>
+  <class type="link_assurance_bt::IsLinkDegradedOrLostCondition"
+         base_class_type="BT::ConditionNode">
+    <description>
+      Returns SUCCESS when the external link is DEGRADED or LOST.
+      Stale data is treated as degraded (returns SUCCESS).
+    </description>
+  </class>
+  <class type="link_assurance_bt::GetLinkAssuranceStatusAction"
+         base_class_type="BT::SyncActionNode">
+    <description>
+      Always-SUCCESS action that writes link health state to the blackboard.
+    </description>
+  </class>
+</library>

@@ -1,0 +1,36 @@
+std_msgs/Header header
+string station_id
+
+uint32 agent_count_configured
+uint32 agent_count_reporting
+
+uint32 connected_count
+uint32 degraded_count
+uint32 lost_count
+
+uint32 normal_count
+uint32 fallback_active_count
+uint32 recovering_count
+
+float64 average_agent_rtt_ms_outbound
+float64 average_agent_jitter_ms_outbound
+
+float64 worst_agent_rtt_ms_outbound
+string worst_agent_rtt_node_id
+
+float64 worst_agent_jitter_ms_outbound
+string worst_agent_jitter_node_id
+
+uint32 total_missed_probe_count
+uint32 total_stale_reply_count
+
+uint32 telemetry_reporting_count
+uint32 telemetry_stale_count
+
+float64 average_agent_cpu_utilization_pct
+
+float64 highest_agent_rx_drop_rate_per_sec
+string highest_agent_rx_drop_node_id
+
+float64 weakest_agent_rssi_dbm
+string weakest_agent_rssi_node_id

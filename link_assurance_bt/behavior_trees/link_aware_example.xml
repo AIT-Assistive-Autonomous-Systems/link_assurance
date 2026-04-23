@@ -1,0 +1,60 @@
+<!--
+  link_aware_example.xml — BehaviorTree.CPP v4 example
+  Demonstrates a three-mode link-health-aware navigation policy using the
+  station-level aggregated health topic.
+
+  Three-mode mission policy:
+    CONNECTED  -> full-speed navigation (Branch 0)
+    DEGRADED   -> reduced-velocity navigation (Branch 1)
+    LOST/STALE -> safe stop / hold position (Branch 2)
+
+  The ReactiveFallback re-evaluates every tick so transitions happen
+  immediately when the link state changes.
+
+  Replace the *Placeholder nodes with your actual subtrees.
+-->
+<root BTCPP_format="4"
+      main_tree_to_execute="LinkAwareNav">
+
+  <BehaviorTree ID="LinkAwareNav">
+    <ReactiveFallback name="TopLevel">
+
+      <!-- Branch 0: full-speed mission when link is CONNECTED. -->
+      <ReactiveSequence name="NormalNavigation">
+        <IsLinkConnected topic="/link_assurance/station_health"
+                         stale_after="1.0"
+                         link_state="{link_state}"/>
+        <!-- Replace with your navigation subtree, e.g.:
+             <SubTree ID="NavigateToGoal" goal="{goal}"/>
+        -->
+        <AlwaysSuccess name="NavigationPlaceholder"/>
+      </ReactiveSequence>
+
+      <!-- Branch 1: reduced-velocity mission when link is DEGRADED. -->
+      <!-- LOST and STALE fall through to SafeStop (IsLinkDegraded returns FAILURE for those). -->
+      <ReactiveSequence name="DegradedNavigation">
+        <IsLinkDegraded topic="/link_assurance/station_health"
+                        stale_after="1.0"
+                        link_state="{link_state}"/>
+        <!-- Replace with your reduced-speed subtree, e.g.:
+             <SubTree ID="NavigateToGoalReduced" goal="{goal}" speed_factor="0.5"/>
+        -->
+        <AlwaysSuccess name="ReducedVelocityNavigationPlaceholder"/>
+      </ReactiveSequence>
+
+      <!-- Branch 2: stop when link is LOST or STALE. -->
+      <Sequence name="SafeStop">
+        <GetLinkAssuranceStatus topic="/link_assurance/station_health"
+                                stale_after="1.0"
+                                link_state="{link_state}"
+                                node_id="{reporting_node_id}"/>
+        <!-- Replace with your safe-stop / hold-position action, e.g.:
+             <CancelControl name="SafeStop"/>
+        -->
+        <AlwaysSuccess name="SafeStopPlaceholder"/>
+      </Sequence>
+
+    </ReactiveFallback>
+  </BehaviorTree>
+
+</root>

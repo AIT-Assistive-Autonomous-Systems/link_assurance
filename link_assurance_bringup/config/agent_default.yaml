@@ -1,0 +1,20 @@
+link_assurance_agent:
+  ros__parameters:
+    node_id: agent_1
+    station_id: station
+    probe_period_ms: 200
+    probe_timeout_ms: 500
+    health_period_ms: 500
+    telemetry_enabled: true
+    telemetry_interface: auto
+    telemetry_period_ms: 1000
+    telemetry_ewma_alpha: 0.2
+    telemetry_stale_timeout_ms: 5000
+    stats_window: 40
+    threshold:
+      degraded_rtt_ms: 120.0
+      degraded_jitter_ms: 40.0
+      degraded_timeout_streak: 2
+      lost_timeout_streak: 5
+      lost_liveliness_count: 1
+      lost_deadline_count: 3

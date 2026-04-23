@@ -1,0 +1,55 @@
+<!--
+  link_showcase.xml - BehaviorTree.CPP v4 showcase tree
+  Designed for the standalone BT runner (bt_showcase_node).
+
+  Three-mode mission policy based on link health state:
+
+    CONNECTED  -> MISSION_ACTIVE            (velocity_scale = 1.0)
+    DEGRADED   -> MISSION_ACTIVE_REDUCED_VEL (velocity_scale = 0.5)
+    LOST/STALE -> SAFE_HOLD                 (velocity_scale = 0.0)
+
+  The ReactiveFallback re-evaluates every tick so transitions happen
+  immediately when the link state changes.
+
+  Blackboard outputs after each tick:
+    {bt_branch}         — current mode string (read by bt_showcase_node)
+    {link_state}        — raw link state string
+    {velocity_scale}    — 1.0 / 0.5 / 0.0 (for downstream velocity consumers)
+    {reporting_node_id} — frame_id from the health message (set in SafeHold)
+-->
+<root BTCPP_format="4"
+      main_tree_to_execute="LinkShowcase">
+
+  <BehaviorTree ID="LinkShowcase">
+    <ReactiveFallback name="TopLevel">
+
+      <!-- Branch 0: full-speed mission when link is CONNECTED. -->
+      <ReactiveSequence name="MissionActive">
+        <IsLinkConnected topic="health"
+                         stale_after="{stale_after}"
+                         link_state="{link_state}"/>
+        <Script code="bt_branch:='MISSION_ACTIVE'; velocity_scale:=1.0"/>
+      </ReactiveSequence>
+
+      <!-- Branch 1: reduced-velocity mission when link is DEGRADED. -->
+      <!-- LOST and STALE fall through to SafeHold (IsLinkDegraded returns FAILURE for those). -->
+      <ReactiveSequence name="MissionActiveDegraded">
+        <IsLinkDegraded topic="health"
+                        stale_after="{stale_after}"
+                        link_state="{link_state}"/>
+        <Script code="bt_branch:='MISSION_ACTIVE_REDUCED_VEL'; velocity_scale:=0.5"/>
+      </ReactiveSequence>
+
+      <!-- Branch 2: stop when link is LOST or STALE. -->
+      <Sequence name="SafeHold">
+        <GetLinkAssuranceStatus topic="health"
+                                stale_after="{stale_after}"
+                                link_state="{link_state}"
+                                node_id="{reporting_node_id}"/>
+        <Script code="bt_branch:='SAFE_HOLD'; velocity_scale:=0.0"/>
+      </Sequence>
+
+    </ReactiveFallback>
+  </BehaviorTree>
+
+</root>

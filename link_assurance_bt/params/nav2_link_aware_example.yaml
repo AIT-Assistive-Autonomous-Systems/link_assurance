@@ -1,0 +1,48 @@
+# Nav2 parameter snippet showing how to load the link_assurance_bt plugin
+# library into the bt_navigator for ROS 2 Kilted.
+#
+# Merge this into your robot's full nav2_params.yaml.  The key addition is
+# "link_assurance_bt_plugins" in the plugin_lib_names list.
+
+bt_navigator:
+  ros__parameters:
+    # Use the link-aware example BT (adjust path for your install).
+    # Alternatively set this via launch argument or leave empty for default.
+    default_nav_to_pose_bt_xml: ""
+
+    # --- Navigator plugins (Kilted default) ---
+    navigators: ["navigate_to_pose", "navigate_through_poses"]
+
+    navigate_to_pose:
+      plugin: "nav2_bt_navigator::NavigateToPoseNavigator"
+
+    navigate_through_poses:
+      plugin: "nav2_bt_navigator::NavigateThroughPosesNavigator"
+
+    # --- BT node plugin libraries ---
+    # Standard Nav2 plugins plus the link_assurance_bt plugins.
+    plugin_lib_names:
+      # Core Nav2 BT nodes
+      - nav2_compute_path_to_pose_action_bt_node
+      - nav2_follow_path_action_bt_node
+      - nav2_spin_action_bt_node
+      - nav2_wait_action_bt_node
+      - nav2_back_up_action_bt_node
+      - nav2_clear_costmap_service_bt_node
+      - nav2_is_stuck_condition_bt_node
+      - nav2_goal_reached_condition_bt_node
+      - nav2_goal_updated_condition_bt_node
+      - nav2_initial_pose_received_condition_bt_node
+      - nav2_rate_controller_bt_node
+      - nav2_distance_controller_bt_node
+      - nav2_speed_controller_bt_node
+      - nav2_pipeline_sequence_bt_node
+      - nav2_recovery_node_bt_node
+      - nav2_round_robin_node_bt_node
+      # Link Assurance BT adapter plugins
+      - link_assurance_bt_plugins
+
+    # Kilted error-code handling (replaces error_code_names)
+    error_code_name_prefixes:
+      - compute_path_to_pose
+      - follow_path

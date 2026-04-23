@@ -1,0 +1,17 @@
+std_msgs/Header header
+
+string interface_name
+string connection_type
+
+bool interface_up
+bool metrics_valid
+bool wifi_metrics_available
+
+float32 wifi_rssi_dbm
+float32 interface_link_rate_mbps
+float32 rx_drop_rate_per_sec
+float32 rx_error_rate_per_sec
+float32 cpu_utilization_pct
+
+uint64 memory_available_bytes
+uint32 sample_age_ms

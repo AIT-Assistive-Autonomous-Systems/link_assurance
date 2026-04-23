@@ -1,0 +1,49 @@
+<!--
+  link_aware_agent_example.xml — BehaviorTree.CPP v4 example
+  Same three-mode pattern as link_aware_example.xml but subscribes to a
+  per-agent health topic instead of the aggregated station topic.
+
+  Three-mode mission policy:
+    CONNECTED  -> full-speed navigation (Branch 0)
+    DEGRADED   -> reduced-velocity navigation (Branch 1)
+    LOST/STALE -> safe stop / hold position (Branch 2)
+
+  To switch agents, change the topic attributes to:
+    /link_assurance/agents/<agent_id>/health
+-->
+<root BTCPP_format="4"
+      main_tree_to_execute="LinkAwareAgentNav">
+
+  <BehaviorTree ID="LinkAwareAgentNav">
+    <ReactiveFallback name="TopLevel">
+
+      <!-- Branch 0: full-speed mission when this agent's link is CONNECTED. -->
+      <ReactiveSequence name="NormalNavigation">
+        <IsLinkConnected topic="/link_assurance/agents/agent_1/health"
+                         stale_after="1.0"
+                         link_state="{link_state}"/>
+        <AlwaysSuccess name="NavigationPlaceholder"/>
+      </ReactiveSequence>
+
+      <!-- Branch 1: reduced-velocity mission when link is DEGRADED. -->
+      <!-- LOST and STALE fall through to SafeStop (IsLinkDegraded returns FAILURE for those). -->
+      <ReactiveSequence name="DegradedNavigation">
+        <IsLinkDegraded topic="/link_assurance/agents/agent_1/health"
+                        stale_after="1.0"
+                        link_state="{link_state}"/>
+        <AlwaysSuccess name="ReducedVelocityNavigationPlaceholder"/>
+      </ReactiveSequence>
+
+      <!-- Branch 2: stop when link is LOST or STALE. -->
+      <Sequence name="SafeStop">
+        <GetLinkAssuranceStatus topic="/link_assurance/agents/agent_1/health"
+                                stale_after="1.0"
+                                link_state="{link_state}"
+                                node_id="{reporting_node_id}"/>
+        <AlwaysSuccess name="SafeStopPlaceholder"/>
+      </Sequence>
+
+    </ReactiveFallback>
+  </BehaviorTree>
+
+</root>

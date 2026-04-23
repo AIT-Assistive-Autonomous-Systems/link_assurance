@@ -1,0 +1,17 @@
+link_assurance_station:
+  ros__parameters:
+    station_id: station
+    agent_ids: [agent_1]
+    mock_station_service_enabled: true
+    probe_period_ms: 200
+    probe_timeout_ms: 500
+    health_period_ms: 500
+    snapshot_period_ms: 500
+    stats_window: 40
+    threshold:
+      degraded_rtt_ms: 120.0
+      degraded_jitter_ms: 40.0
+      degraded_timeout_streak: 2
+      lost_timeout_streak: 5
+      lost_liveliness_count: 1
+      lost_deadline_count: 3

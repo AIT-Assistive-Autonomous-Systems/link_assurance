@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>link_assurance_agent</name>
+  <version>0.1.0</version>
+  <description>Robot-side link assurance node for transport health and telemetry publication.</description>
+  <maintainer email="marco.wallner@ait.ac.at">Marco Wallner</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>diagnostic_updater</depend>
+  <depend>link_assurance_msgs</depend>
+  <depend>link_assurance_core</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

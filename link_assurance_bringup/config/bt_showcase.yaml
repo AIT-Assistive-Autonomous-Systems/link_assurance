@@ -1,0 +1,6 @@
+bt_showcase_node:
+  ros__parameters:
+    bt_xml_file: ""
+    health_topic: /link_assurance/station_health
+    stale_after: 1.0
+    tick_rate_hz: 10.0
